@@ -11,7 +11,11 @@ body {
     border-radius: 5px;
 }
 
-h1, h2, h3, h4, h5 {
+h1,
+h2,
+h3,
+h4,
+h5 {
     text-align: center;
     /* font-family: 'Baloo Tamma', cursive; */
 }
@@ -49,7 +53,7 @@ h5 {
 .SG .sgLi {
     /* min-width: 24%; */
     min-width: 350px;
-    margin: .35%;
+    margin: 0.35%;
     display: inline-flex;
     flex: 1;
 }
@@ -59,11 +63,11 @@ li {
     line-height: 30px;
     text-align: justify;
     letter-spacing: 1px;
-    font-family: 'Raleway', serif;
+    font-family: "Raleway", serif;
 }
 
 .locations-list {
-    margin-bottom: .35%;
+    margin-bottom: 0.35%;
     display: flex;
     flex-wrap: wrap;
     flex-direction: row;
@@ -77,7 +81,7 @@ li {
     /* bullet point into flex container */
     margin-bottom: 2%;
     padding: 1% 2%;
-    margin: 0.35% .35%;
+    margin: 0.35% 0.35%;
     min-width: 200px;
 }
 
@@ -164,7 +168,7 @@ li {
 }
 
 .s18 li:before {
-    content: '';
+    content: "";
     width: 20px;
     height: 20px;
     margin-right: 15px;
@@ -178,7 +182,7 @@ li {
 }
 
 .s19 li:before {
-    content: '\f0a9';
+    content: "\f0a9";
     margin-right: 15px;
     font-family: FontAwesome;
 }
@@ -205,7 +209,7 @@ li {
     }
     .X {
         background: #320005;
-        box-shadow: 0 2px 6px 0 rgba(0, 0, 0, .8);
+        box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.8);
     }
     .SG .box {
         background: #651010;
@@ -230,17 +234,17 @@ li {
         color: #d02c2c;
     }
     .SG .sgLi {
-        box-shadow: 0 2px 4px rgba(0, 0, 0, .5);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
     }
     .SG .sgLi:hover {
-        box-shadow: 0 5px 10px rgba(0, 0, 0, .8);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.8);
     }
     .SG .location-entry {
         background: #8b1108;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, .5);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
     }
     .SG .location-entry:hover {
-        box-shadow: 0 5px 10px rgba(0, 0, 0, .8);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.8);
     }
     h5 {
         color: black;
@@ -255,7 +259,7 @@ li {
     }
     .X {
         background: #ecf0f1;
-        box-shadow: 0 2px 6px 0 rgba(0, 0, 0, .3);
+        box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.3);
     }
     .SG .box {
         background: rgb(255, 241, 241);
@@ -264,16 +268,16 @@ li {
         color: #2c3e50;
     }
     .SG .sgLi {
-        box-shadow: 0 2px 4px rgba(0, 0, 0, .2);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
     }
     .SG .sgLi:hover {
-        box-shadow: 0 5px 10px rgba(0, 0, 0, .15);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
     }
     .SG .location-entry {
         background: #fff;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, .2);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
     }
     .SG .location-entry:hover {
-        box-shadow: 0 5px 10px rgba(0, 0, 0, .15);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
     }
 }
