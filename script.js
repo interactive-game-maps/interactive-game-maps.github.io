@@ -1,0 +1,126 @@
+document.addEventListener('DOMContentLoaded', () => {
+    const contentEl = document.getElementById('content');
+    const filterInput = document.getElementById('filterInput');
+
+    // We assume external_maps_json is available in the global scope from external_maps.js
+    let rawData = typeof external_maps_json !== 'undefined' ? external_maps_json : [];
+
+    function render(data, filterText = '') {
+        contentEl.innerHTML = '';
+        const query = filterText.toLowerCase().trim();
+
+        if (data.length === 0 && query === '') {
+            contentEl.innerHTML = '<div class="no-results">No data available.</div>';
+            return;
+        }
+
+        let hasResults = false;
+
+        data.forEach(item => {
+            // Check if this is a series-based object or a single-entry object
+            const isSeries = !!item.series;
+            const seriesName = isSeries ? item.series : (item.name || '');
+            const entries = isSeries ? item.entries : [{ name: item.name, maps: item.maps }];
+
+            // Check if the series itself matches the filter
+            const seriesMatches = seriesName.toLowerCase().includes(query);
+
+            // Filter entries and maps
+            const filteredEntries = entries.filter(entry => {
+                const entryMatches = entry.name.toLowerCase().includes(query);
+                const mapMatches = entry.maps.some(map => {
+                    const locs = (map.locations || []).join(' ').toLowerCase();
+                    const purps = (map.purposes || []).join(' ').toLowerCase();
+                    return locs.includes(query) || purps.includes(query);
+                });
+                return entryMatches || mapMatches;
+            });
+
+            // If we are filtering, we only show sections that have matches
+            if (query !== '' && !seriesMatches && filteredEntries.length === 0) {
+                return;
+            }
+
+            if (filteredEntries.length > 0) {
+                hasResults = true;
+                const section = document.createElement('section');
+                section.className = 'series-section';
+
+                const title = document.createElement('h2');
+                title.className = 'series-title';
+                title.textContent = seriesName;
+                section.appendChild(title);
+
+                filteredEntries.forEach(entry => {
+                    const entryEl = document.createElement('div');
+                    entryEl.className = 'entry-section';
+
+                    const entryTitle = document.createElement('h3');
+                    entryTitle.className = 'entry-title';
+                    entryTitle.textContent = entry.name;
+                    entryEl.appendChild(entryTitle);
+
+                    const mapsGrid = document.createElement('div');
+                    mapsGrid.className = 'maps-grid';
+
+                    entry.maps.forEach(map => {
+                        // Secondary filter check for individual maps (in case series matches but specific map doesn't)
+                        const locs = (map.locations || []).join(' ').toLowerCase();
+                        const purps = (map.purposes || []).join(' ').toLowerCase();
+
+                        if (query !== '' &&
+                            !seriesMatches &&
+                            !entry.name.toLowerCase().includes(query) &&
+                            !locs.includes(query) &&
+                            !purps.includes(query)) {
+                            return;
+                        }
+
+                        const card = document.createElement('div');
+                        card.className = 'map-card';
+
+                        let tagsHtml = '';
+                        if (map.type) tagsHtml += `<span class="tag tag-type">${map.type}</span>`;
+                        map.locations?.forEach(loc => {
+                            tagsHtml += `<span class="tag tag-location">${loc}</span>`;
+                        });
+                        map.purposes?.forEach(purp => {
+                            tagsHtml += `<span class="tag tag-purpose">${purp}</span>`;
+                        });
+
+                        const sourceHtml = map.source_url
+                            ? `<a href="${map.source_url}" target="_blank" class="source-link">Source: ${map.source} ↗</a>`
+                            : `Source: ${map.source}`;
+
+                        card.innerHTML = `
+                            <div class="map-info">
+                                ${map.quality ? `<span class="quality-badge quality-${map.quality}">${map.quality}</span>` : ''}
+                                ${tagsHtml}
+                                <div class="map-source">${sourceHtml}</div>
+                            </div>
+                            <a href="${map.url}" target="_blank" class="url-link">View Map</a>
+                        `;
+                        mapsGrid.appendChild(card);
+                    });
+
+                    entryEl.appendChild(mapsGrid);
+                    section.appendChild(entryEl);
+                });
+
+                contentEl.appendChild(section);
+            }
+        });
+
+        if (!hasResults) {
+            contentEl.innerHTML = '<div class="no-results">No maps found matching your search.</div>';
+        }
+    }
+
+    // Initial render
+    render(rawData);
+
+    // Filter event listener
+    filterInput.addEventListener('input', (e) => {
+        render(rawData, e.target.value);
+    });
+});
