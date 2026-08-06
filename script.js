@@ -2,8 +2,48 @@ document.addEventListener('DOMContentLoaded', () => {
     const contentEl = document.getElementById('content');
     const filterInput = document.getElementById('filterInput');
 
-    // We assume external_maps_json is available in the global scope from external_maps.js
-    let rawData = typeof external_maps_json !== 'undefined' ? external_maps_json : [];
+    // Load and combine data from both external_maps.js and internal_maps.js
+    let rawData = [];
+    if (typeof external_maps_json !== 'undefined') rawData = rawData.concat(external_maps_json);
+    if (typeof internal_maps_json !== 'undefined') rawData = rawData.concat(internal_maps_json);
+
+    const combinedData = [];
+    const seriesMap = {};
+
+    rawData.forEach(item => {
+        const isSeries = !!item.series;
+        const seriesName = isSeries ? item.series : (item.name || '');
+        
+        if (!seriesName) return;
+
+        if (!seriesMap[seriesName]) {
+            seriesMap[seriesName] = {
+                series: seriesName,
+                entries: []
+            };
+            combinedData.push(seriesMap[seriesName]);
+        }
+
+        if (isSeries) {
+            item.entries.forEach(entry => {
+                const existingEntry = seriesMap[seriesName].entries.find(e => e.name === entry.name);
+                if (existingEntry) {
+                    existingEntry.maps.push(...entry.maps);
+                } else {
+                    seriesMap[seriesName].entries.push(entry);
+                }
+            });
+        } else {
+            const existingEntry = seriesMap[seriesName].entries.find(e => e.name === item.name);
+            if (existingEntry) {
+                existingEntry.maps.push(...item.maps);
+            } else {
+                seriesMap[seriesName].entries.push({ name: item.name, maps: item.maps });
+            }
+        }
+    });
+
+    rawData = combinedData;
 
     function render(data, filterText = '') {
         contentEl.innerHTML = '';
