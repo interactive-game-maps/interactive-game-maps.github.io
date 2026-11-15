@@ -4111,7 +4111,7 @@ var external_maps_json = [
     ],
   },
   {
-    name: "Agent of Mayhem",
+    name: "Agents of Mayhem",
     maps: [
       {
         url: "https://swissgameguides.com/maps/agents_of_mayhem/world/interactive_map.html",
