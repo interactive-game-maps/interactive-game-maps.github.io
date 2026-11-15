@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
     rawData.forEach(item => {
         const isSeries = !!item.series;
         const seriesName = isSeries ? item.series : (item.name || '');
-        
+
         if (!seriesName) return;
 
         if (!seriesMap[seriesName]) {
@@ -44,6 +44,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     rawData = combinedData;
+
+    // Sort helper: source type order (open=1, closed=2, commercial=3)
+    const typeOrder = { open: 1, closed: 2, commercial: 3 };
+
+    // Sort: series → entry → quality (high before low) → source type
+    rawData.forEach(series => {
+        series.entries.sort((a, b) => a.name.localeCompare(b.name));
+        series.entries.forEach(entry => {
+            entry.maps.sort((a, b) => {
+                const lowA = a.quality === 'low' ? 1 : 0;
+                const lowB = b.quality === 'low' ? 1 : 0;
+                if (lowA !== lowB) return lowA - lowB;
+                const typeA = typeOrder[a.type] ?? 99;
+                const typeB = typeOrder[b.type] ?? 99;
+                return typeA - typeB;
+            });
+        });
+    });
+    rawData.sort((a, b) => a.series.localeCompare(b.series));
 
     function render(data, filterText = '') {
         contentEl.innerHTML = '';
