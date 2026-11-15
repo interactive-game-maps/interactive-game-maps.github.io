@@ -8310,7 +8310,7 @@ var external_maps_json = [
     series: "Metal Gear Solid",
     entries: [
       {
-        name: "5",
+        name: "V: The Phantom Pain",
         maps: [
           {
             url: "https://www.ign.com/maps/metal-gear-solid-5-the-phantom-pain/afghanistan",
