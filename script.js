@@ -76,12 +76,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 return entryMatches || mapMatches;
             });
 
-            // If we are filtering, we only show sections that have matches
+            // If we are filtering, show the section if the series matches or there are matching entries
             if (query !== '' && !seriesMatches && filteredEntries.length === 0) {
                 return;
             }
 
-            if (filteredEntries.length > 0) {
+            // When the series matches but no entries do, show all entries
+            const entriesToShow = (query !== '' && seriesMatches && filteredEntries.length === 0)
+                ? entries
+                : filteredEntries;
+
+            if (entriesToShow.length > 0) {
                 hasResults = true;
                 const section = document.createElement('section');
                 section.className = 'series-section';
@@ -91,7 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 title.textContent = seriesName;
                 section.appendChild(title);
 
-                filteredEntries.forEach(entry => {
+                entriesToShow.forEach(entry => {
                     const entryEl = document.createElement('div');
                     entryEl.className = 'entry-section';
 
@@ -104,7 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     mapsGrid.className = 'maps-grid';
 
                     entry.maps.forEach(map => {
-                        // Secondary filter check for individual maps (in case series matches but specific map doesn't)
+                        // Only filter maps when neither the series nor the entry matches the query
                         const locs = (map.locations || []).join(' ').toLowerCase();
                         const purps = (map.purposes || []).join(' ').toLowerCase();
 
