@@ -48,10 +48,10 @@ body {
 
 header {
     background-color: var(--card-bg);
-    padding: 2rem 0;
+    padding: 2rem 0 5rem;
     border-bottom: 1px solid var(--border-color);
     box-shadow: var(--shadow);
-    margin-bottom: 2rem;
+    margin-bottom: 0;
 }
 
 header h1 {
@@ -76,14 +76,17 @@ header h1 {
     text-decoration: underline;
 }
 
-.search-container {
-    max-width: 100%;
-    margin: 0 auto;
-}
-
 #filterInput {
-    width: 100%;
+    display: block;
+    position: sticky;
+    top: 1rem;
+    z-index: 10;
+
+    width: calc(100% - 2rem);
+    max-width: 968px;
     padding: 0.8rem 1.2rem;
+    margin: -5rem auto 4rem;
+
     border-radius: var(--radius);
     border: 2px solid var(--border-color);
     background-color: var(--bg-color);
