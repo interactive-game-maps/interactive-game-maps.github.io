@@ -162,7 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 ${tagsHtml}
                                 <div class="map-source">${sourceHtml}</div>
                             </div>
-                            <a href="${map.url}" target="_blank" class="url-link">View Map</a>
+                            <a href="${map.url}" target="_blank" class="url-link${map.type === 'open' ? ' url-link-green' : ''}">View Map</a>
                         `;
                         mapsGrid.appendChild(card);
                     });

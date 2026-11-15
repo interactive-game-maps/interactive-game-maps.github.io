@@ -152,6 +152,14 @@ header h1 {
     background-color: var(--accent-hover);
 }
 
+.map-card .url-link-green {
+    background-color: #10b981;
+}
+
+.map-card .url-link-green:hover {
+    background-color: #059669;
+}
+
 .map-info {
     font-size: 0.9rem;
     margin-bottom: 1rem;
