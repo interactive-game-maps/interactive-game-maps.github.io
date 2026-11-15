@@ -2652,6 +2652,19 @@ var external_maps_json = [
         ],
       },
       {
+        name: "Ocarina of Time (Remake)",
+        maps: [
+          {
+            url: "https://ootguide.com/map/remake",
+            locations: ["Hyrule"],
+            purposes: ["Collectibles", "Walkthrough"],
+            type: "closed",
+            source: "ootguide.com",
+            quality: "high",
+          },
+        ],
+      },
+      {
         name: "Link's Awakening (DX)",
         maps: [
           {
