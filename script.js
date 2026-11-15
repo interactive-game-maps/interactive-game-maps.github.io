@@ -143,13 +143,12 @@ document.addEventListener('DOMContentLoaded', () => {
                         const card = document.createElement('div');
                         card.className = 'map-card';
 
-                        let tagsHtml = '';
-                        if (map.type) tagsHtml += `<span class="tag tag-type">${map.type}</span>`;
+                        let leftTagsHtml = '';
                         map.locations?.forEach(loc => {
-                            tagsHtml += `<span class="tag tag-location">${loc}</span>`;
+                            leftTagsHtml += `<span class="tag tag-location">${loc}</span>`;
                         });
                         map.purposes?.forEach(purp => {
-                            tagsHtml += `<span class="tag tag-purpose">${purp}</span>`;
+                            leftTagsHtml += `<span class="tag tag-purpose">${purp}</span>`;
                         });
 
                         const sourceHtml = map.source_url
@@ -158,8 +157,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
                         card.innerHTML = `
                             <div class="map-info">
-                                ${map.quality ? `<span class="quality-badge quality-${map.quality}">${map.quality}</span>` : ''}
-                                ${tagsHtml}
+                                ${map.quality ? `<span class="badge quality-${map.quality}">${map.quality}</span>` : ''}
+                                ${map.type ? `<span class="badge type-${map.type}">${map.type}</span>` : ''}
+                                ${leftTagsHtml}
                                 <div class="map-source">${sourceHtml}</div>
                             </div>
                             <a href="${map.url}" target="_blank" class="url-link${map.type === 'open' ? ' url-link-green' : ''}">View Map</a>
