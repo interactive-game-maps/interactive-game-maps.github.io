@@ -55,13 +55,29 @@ header {
 }
 
 header h1 {
-    margin: 0 0 1.5rem 0;
+    margin: 0 0 0.5rem 0;
     font-size: 2rem;
     text-align: center;
 }
 
+.subtitle {
+    text-align: center;
+    margin: 0 0 1.5rem 0;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.subtitle a {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+.subtitle a:hover {
+    text-decoration: underline;
+}
+
 .search-container {
-    max-width: 500px;
+    max-width: 100%;
     margin: 0 auto;
 }
 
