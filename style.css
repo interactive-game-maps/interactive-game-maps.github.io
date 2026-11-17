@@ -111,6 +111,11 @@ header h1 {
     padding-left: 1rem;
     margin-bottom: 1.5rem;
     color: var(--accent-color);
+
+    display: block;
+    position: sticky;
+    top: 3.5rem;
+    z-index: 9;
 }
 
 .entry-section {
@@ -124,6 +129,10 @@ header h1 {
     color: var(--text-color);
     display: flex;
     align-items: center;
+
+    position: sticky;
+    top: 5.5rem;
+    z-index: 8;
 }
 
 .entry-title::after {
