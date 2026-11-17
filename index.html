@@ -21,7 +21,45 @@
         <div id="loading">Loading maps…</div>
     </main>
 
-    <!-- The data is loaded from external_maps.js as per requirements -->
+    <!-- Filter Button & Menu -->
+    <div id="filter-container">
+        <button id="filter-toggle" title="Filter maps" aria-label="Toggle filters">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+            </svg>
+        </button>
+        <div id="filter-menu" class="filter-menu">
+            <h3>Filter</h3>
+            <div class="filter-group">
+                <span class="filter-label">Quality</span>
+                <label class="filter-option">
+                    <input type="checkbox" id="filter-quality-high" checked>
+                    <span class="filter-badge quality-high">High</span>
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" id="filter-quality-low">
+                    <span class="filter-badge quality-low">Low</span>
+                </label>
+            </div>
+            <div class="filter-group">
+                <span class="filter-label">Type</span>
+                <label class="filter-option">
+                    <input type="checkbox" id="filter-type-open" checked>
+                    <span class="filter-badge type-open">Open</span>
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" id="filter-type-closed" checked>
+                    <span class="filter-badge type-closed">Closed</span>
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" id="filter-type-commercial" checked>
+                    <span class="filter-badge type-commercial">Commercial</span>
+                </label>
+            </div>
+            <button id="filter-reset" class="filter-reset-btn">Reset filters</button>
+        </div>
+    </div>
+
     <script src="external_maps.js"></script>
     <script src="internal_maps.js"></script>
     <script src="script.js"></script>

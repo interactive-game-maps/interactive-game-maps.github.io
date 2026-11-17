@@ -76,6 +76,23 @@ document.addEventListener('DOMContentLoaded', () => {
         return queryTerms.every(term => searchable.includes(term));
     }
 
+    // Active filter state
+    const activeFilters = {
+        quality: new Set(['high']),
+        type: new Set(['open', 'closed', 'commercial'])
+    };
+
+    // Helper: check if a map passes the active filters
+    function passesFilters(map) {
+        if (map.quality && !activeFilters.quality.has(map.quality)) {
+            return false;
+        }
+        if (map.type && !activeFilters.type.has(map.type)) {
+            return false;
+        }
+        return true;
+    }
+
     function render(data, filterText = '') {
         contentEl.innerHTML = '';
         const query = filterText.toLowerCase().trim();
@@ -99,12 +116,20 @@ document.addEventListener('DOMContentLoaded', () => {
             // Check if the series itself matches the filter
             const seriesMatches = termsMatch(queryTerms, seriesName, '', [], []);
 
-            // Filter entries and maps
-            const filteredEntries = entries.filter(entry => {
-                const mapMatches = entry.maps.some(map => {
+            // Filter entries and maps by both search query AND active filters
+            const filteredEntries = [];
+            entries.forEach(entry => {
+                const filteredMaps = entry.maps.filter(map => {
+                    // First check quality/type filters
+                    if (!passesFilters(map)) return false;
+                    // Then check search query
                     return termsMatch(queryTerms, seriesName, entry.name, map.locations, map.purposes);
                 });
-                return mapMatches;
+
+                if (filteredMaps.length > 0) {
+                    // Create a copy with only the filtered maps
+                    filteredEntries.push({ ...entry, maps: filteredMaps });
+                }
             });
 
             // If we are filtering, show the section if the series matches or there are matching entries
@@ -112,9 +137,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // When the series matches but no entries do, show all entries
+            // When the series matches but no entries do, show all entries (but still filtered by quality/type)
             const entriesToShow = (query !== '' && seriesMatches && filteredEntries.length === 0)
-                ? entries
+                ? entries.filter(entry => entry.maps.some(map => passesFilters(map)))
                 : filteredEntries;
 
             if (entriesToShow.length > 0) {
@@ -140,16 +165,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     mapsGrid.className = 'maps-grid';
 
                     entry.maps.forEach(map => {
-                        // Only filter maps when neither the series nor the entry matches the query
-                        const locs = (map.locations || []).map(l => l.toLowerCase());
-                        const purps = (map.purposes || []).map(p => p.toLowerCase());
-
-                        if (query !== '' &&
-                            !seriesMatches &&
-                            !termsMatch(queryTerms, seriesName, entry.name, map.locations, map.purposes)) {
-                            return;
-                        }
-
                         const card = document.createElement('div');
                         card.className = 'map-card';
 
@@ -197,4 +212,74 @@ document.addEventListener('DOMContentLoaded', () => {
     filterInput.addEventListener('input', (e) => {
         render(rawData, e.target.value);
     });
+
+    // ---- Filter Button & Menu Logic ----
+    const filterToggle = document.getElementById('filter-toggle');
+    const filterMenu = document.getElementById('filter-menu');
+    const filterReset = document.getElementById('filter-reset');
+
+    // Checkbox elements
+    const qualityCheckboxes = {
+        high: document.getElementById('filter-quality-high'),
+        low: document.getElementById('filter-quality-low')
+    };
+    const typeCheckboxes = {
+        open: document.getElementById('filter-type-open'),
+        closed: document.getElementById('filter-type-closed'),
+        commercial: document.getElementById('filter-type-commercial')
+    };
+
+    // Toggle filter menu
+    if (filterToggle && filterMenu) {
+        filterToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            filterMenu.classList.toggle('open');
+            filterToggle.classList.toggle('active');
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            const container = document.getElementById('filter-container');
+            if (container && !container.contains(e.target)) {
+                filterMenu.classList.remove('open');
+                filterToggle.classList.remove('active');
+            }
+        });
+    }
+
+    // Update active filters from checkboxes
+    function syncFilters() {
+        activeFilters.quality.clear();
+        Object.entries(qualityCheckboxes).forEach(([key, input]) => {
+            if (input.checked) activeFilters.quality.add(key);
+        });
+
+        activeFilters.type.clear();
+        Object.entries(typeCheckboxes).forEach(([key, input]) => {
+            if (input.checked) activeFilters.type.add(key);
+        });
+
+        // Re-render with current filters and search
+        render(rawData, filterInput.value);
+    }
+
+    // Attach change listeners to all checkboxes
+    Object.values(qualityCheckboxes).forEach(cb => cb.addEventListener('change', syncFilters));
+    Object.values(typeCheckboxes).forEach(cb => cb.addEventListener('change', syncFilters));
+
+    // Reset all filters
+    if (filterReset) {
+        filterReset.addEventListener('click', () => {
+            qualityCheckboxes.high.checked = true;
+            qualityCheckboxes.low.checked = false;
+            Object.values(typeCheckboxes).forEach(cb => cb.checked = true);
+            activeFilters.quality.clear();
+            activeFilters.quality.add('high');
+            activeFilters.type.clear();
+            activeFilters.type.add('open');
+            activeFilters.type.add('closed');
+            activeFilters.type.add('commercial');
+            render(rawData, filterInput.value);
+        });
+    }
 });
