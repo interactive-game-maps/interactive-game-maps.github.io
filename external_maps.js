@@ -1,9 +1,11 @@
 var external_maps_json = [
   {
     series: "Grand Theft Auto",
+    aliases: ["GTA"],
     entries: [
       {
         name: "III",
+        aliases: ["3"],
         maps: [
           {
             url: "https://ehgames.com/gta/map/III#Hidden_Packages",
@@ -73,6 +75,7 @@ var external_maps_json = [
       },
       {
         name: "Vice City",
+        aliases: ["VC"],
         maps: [
           {
             url: "https://ehgames.com/gta/map/VC#Hidden_Packages",
@@ -150,6 +153,7 @@ var external_maps_json = [
       },
       {
         name: "San Andreas",
+        aliases: ["SA"],
         maps: [
           {
             url: "http://sanmap.jamiemansfield.me/",
@@ -220,6 +224,7 @@ var external_maps_json = [
       },
       {
         name: "IV",
+        aliases: ["4"],
         maps: [
           {
             url: "https://www.gta4.net/map/",
@@ -256,6 +261,7 @@ var external_maps_json = [
       },
       {
         name: "The Lost and the Damned",
+        aliases: ["TLAD", "4", "IV"],
         maps: [
           {
             url: "https://ehgames.com/gta/map/tlad_seagulls",
@@ -285,6 +291,7 @@ var external_maps_json = [
       },
       {
         name: "The Ballad of Gay Tony",
+        aliases: ["TBOGT", "4", "IV"],
         maps: [
           {
             url: "https://ehgames.com/gta/map/tbogt_seagulls",
@@ -314,6 +321,7 @@ var external_maps_json = [
       },
       {
         name: "V",
+        aliases: ["5"],
         maps: [
           {
             url: "http://gta5-map.github.io/",
@@ -450,6 +458,7 @@ var external_maps_json = [
       },
       {
         name: "Liberty City Stories",
+        aliases: ["LCS"],
         maps: [
           {
             url: "https://ehgames.com/gta/map/LCS#Hidden_Packages",
@@ -519,6 +528,7 @@ var external_maps_json = [
       },
       {
         name: "Vice City Stories",
+        aliases: ["VCS"],
         maps: [
           {
             url: "https://ehgames.com/gta/map/vcs_balloons",
@@ -1255,6 +1265,7 @@ var external_maps_json = [
     entries: [
       {
         name: "American Truck Simulator",
+        aliases: ["ATS"],
         maps: [
           {
             url: "https://map.vtlog.net/",
@@ -1277,6 +1288,7 @@ var external_maps_json = [
       },
       {
         name: "Euro Truck Simulator 2",
+        aliases: ["ETS2", "ETS 2"],
         maps: [
           {
             url: "https://map.vtlog.net/",
@@ -1301,6 +1313,7 @@ var external_maps_json = [
   },
   {
     series: "Call Of Duty",
+    aliases: ["COD"],
     entries: [
       {
         name: "Warzone",
@@ -1377,7 +1390,8 @@ var external_maps_json = [
     ],
   },
   {
-    series: "DotA",
+    series: "Defense of the Ancients",
+    aliases: ["DOTA"],
     entries: [
       {
         name: "2",
@@ -1991,9 +2005,11 @@ var external_maps_json = [
   },
   {
     series: "Final Fantasy",
+    aliases: ["FF"],
     entries: [
       {
         name: "XIV",
+        aliases: ["14"],
         maps: [
           {
             url: "https://www.ffxiv-interactive-eureka-maps.com/#/anemos",
@@ -2044,6 +2060,7 @@ var external_maps_json = [
       },
       {
         name: "XVI",
+        aliases: ["16"],
         maps: [
           {
             url: "https://frontiernav.jahed.dev/explore/final-fantasy-xvi/visualisations/maps",
@@ -2138,6 +2155,7 @@ var external_maps_json = [
   },
   {
     name: "Kingdom Come: Deliverance",
+    aliases: ["KC:D"],
     maps: [
       {
         url: "https://kingdomcomemap.github.io/",
@@ -2175,6 +2193,7 @@ var external_maps_json = [
   },
   {
     name: "PlayerUnknown's Battlegrounds",
+    aliases: ["PUBG"],
     maps: [
       {
         url: "https://kosai106.github.io/battlegrounds-map/",
@@ -2297,6 +2316,7 @@ var external_maps_json = [
     entries: [
       {
         name: "WARHAMMER II",
+        aliases: ["WARHAMMER 2"],
         maps: [
           {
             url: "https://imrz.github.io/tww-interactive-map/latest/#/map/vortex/strategic?layer=None&overlays=Settlements,Map%20labels",
@@ -2361,6 +2381,7 @@ var external_maps_json = [
       },
       {
         name: "ROME II",
+        aliases: ["ROME 2"],
         maps: [
           {
             url: "https://imrz.github.io/twr2-interactive-map/latest/#/map/invasion/strategic",
@@ -2561,6 +2582,7 @@ var external_maps_json = [
     entries: [
       {
         name: "Breath of the Wild",
+        aliases: ["BOTW"],
         maps: [
           {
             url: "https://www.zeldadungeon.net/breath-of-the-wild-interactive-map/",
@@ -2600,6 +2622,7 @@ var external_maps_json = [
       },
       {
         name: "Link's Awakening",
+        aliases: ["Links Awakening"],
         maps: [
           {
             url: "https://www.zeldadungeon.net/maps/la/",
@@ -2639,6 +2662,7 @@ var external_maps_json = [
       },
       {
         name: "Ocarina of Time",
+        aliases: ["OOT"],
         maps: [
           {
             url: "http://ootmap.com/",
@@ -2653,6 +2677,7 @@ var external_maps_json = [
       },
       {
         name: "Ocarina of Time (Remake)",
+        aliases: ["OOT"],
         maps: [
           {
             url: "https://ootguide.com/map/remake",
@@ -2666,6 +2691,7 @@ var external_maps_json = [
       },
       {
         name: "Link's Awakening (DX)",
+        aliases: ["Links Awakening (DX)"],
         maps: [
           {
             url: "https://l3gomancer.github.io/ZeldaLinksAwakeningMap/",
@@ -2717,6 +2743,7 @@ var external_maps_json = [
       },
       {
         name: "The Wind Waker",
+        aliases: ["WW"],
         maps: [
           {
             url: "https://www.ign.com/maps/the-legend-of-zelda-wind-waker/great-sea",
@@ -2785,6 +2812,7 @@ var external_maps_json = [
   },
   {
     series: "Xenoblade Chronicles",
+    aliases: ["XC"],
     entries: [
       {
         name: "1",
@@ -3034,6 +3062,7 @@ var external_maps_json = [
   },
   {
     series: "Need For Speed",
+    aliases: ["NFS"],
     entries: [
       {
         name: "Heat",
@@ -3123,6 +3152,7 @@ var external_maps_json = [
       },
       {
         name: "Most Wanted (2012)",
+        aliases: ["MW"],
         maps: [
           {
             url: "https://www.ign.com/maps/need-for-speed-most-wanted/world",
@@ -3137,6 +3167,7 @@ var external_maps_json = [
       },
       {
         name: "Most Wanted (2005)",
+        aliases: ["MW"],
         maps: [
           {
             url: "https://nfspolska.pl/maps/need-for-speed-most-wanted-rockport-map/",
@@ -3150,6 +3181,7 @@ var external_maps_json = [
       },
       {
         name: "Underground 2",
+        aliases: ["U2"],
         maps: [
           {
             url: "https://nfspolska.pl/maps/need-for-speed-underground-2-bayview-map/",
@@ -3205,29 +3237,36 @@ var external_maps_json = [
     ],
   },
   {
-    name: "Cyberpunk 2077",
-    maps: [
+    series: "Cyberpunk",
+    aliases: ["CP"],
+    entries: [
       {
-        url: "https://maps.piggyback.com/cyberpunk-2077/maps/night-city",
-        locations: ["Main"],
-        purposes: [],
-        type: "commercial",
-        source: "piggyback.com",
-        quality: "high",
-      },
-      {
-        url: "https://www.ign.com/maps/cyberpunk-2077/night-city",
-        locations: ["Main"],
-        purposes: [],
-        type: "commercial",
-        source: "ign.com",
-        source_url: "",
-        quality: "high",
+        name: "2077",
+        maps: [
+          {
+            url: "https://maps.piggyback.com/cyberpunk-2077/maps/night-city",
+            locations: ["Main"],
+            purposes: [],
+            type: "commercial",
+            source: "piggyback.com",
+            quality: "high",
+          },
+          {
+            url: "https://www.ign.com/maps/cyberpunk-2077/night-city",
+            locations: ["Main"],
+            purposes: [],
+            type: "commercial",
+            source: "ign.com",
+            source_url: "",
+            quality: "high",
+          },
+        ],
       },
     ],
   },
   {
     name: "Sea Of Thiefes",
+    aliases: ["SOT"],
     maps: [
       {
         url: "https://maps.seaofthieves.rarethief.com/",
@@ -3374,6 +3413,7 @@ var external_maps_json = [
   },
   {
     series: "Red Dead Redemption",
+    aliases: ["RDR"],
     entries: [
       {
         name: "2",
@@ -3626,6 +3666,7 @@ var external_maps_json = [
   },
   {
     series: "Assassin's Creed",
+    aliases: ["Assassins Creed", "AC"],
     entries: [
       {
         name: "2",
@@ -3697,7 +3738,7 @@ var external_maps_json = [
         ],
       },
       {
-        name: "Brotherhood",
+        name: "Revelations",
         maps: [
           {
             url: "https://mapgenie.io/assassins-creed-revelations",
@@ -3937,10 +3978,11 @@ var external_maps_json = [
     ],
   },
   {
-    series: "Forza ",
+    series: "Forza Horizon",
+    aliases: ["FH"],
     entries: [
       {
-        name: "Horizon",
+        name: "1",
         maps: [
           {
             url: "https://www.ign.com/maps/forza-horizon/colorado",
@@ -3954,7 +3996,7 @@ var external_maps_json = [
         ],
       },
       {
-        name: "Horizon 2",
+        name: "2",
         maps: [
           {
             url: "https://www.ign.com/maps/forza-horizon-2/southern-europe",
@@ -3968,7 +4010,7 @@ var external_maps_json = [
         ],
       },
       {
-        name: "Horizon 3",
+        name: "3",
         maps: [
           {
             url: "https://swissgameguides.com/maps/forza_horizon_3/world/interactive_map.html",
@@ -3998,7 +4040,7 @@ var external_maps_json = [
         ],
       },
       {
-        name: "Horizon 4",
+        name: "4",
         maps: [
           {
             url: "https://swissgameguides.com/maps/forza_horizon_4/world/interactive_map.html",
@@ -4099,6 +4141,7 @@ var external_maps_json = [
   },
   {
     name: "L.A. Noire",
+    aliases: ["LA Noire"],
     maps: [
       {
         url: "https://swissgameguides.com/maps/la_noire/world/interactive_map.html",
@@ -4143,6 +4186,7 @@ var external_maps_json = [
   },
   {
     series: "Resident Evil",
+    aliases: ["RE"],
     entries: [
       {
         name: "Village",
@@ -4162,6 +4206,7 @@ var external_maps_json = [
   },
   {
     series: "Mass Effect",
+    aliases: ["ME"],
     entries: [
       {
         name: "1",
@@ -4265,6 +4310,7 @@ var external_maps_json = [
   },
   {
     series: "Kingdom Hearts",
+    aliases: ["KH"],
     entries: [
       {
         name: "3D",
@@ -4452,6 +4498,7 @@ var external_maps_json = [
   },
   {
     series: "Red Faction",
+    aliases: ["RF"],
     entries: [
       {
         name: "Guerrilla",
@@ -4520,6 +4567,7 @@ var external_maps_json = [
   },
   {
     series: "Baldur's Gate",
+    aliases: ["Baldurs Gate", "BG"],
     entries: [
       {
         name: "3",
@@ -4548,6 +4596,7 @@ var external_maps_json = [
   },
   {
     series: "Watch_Dogs",
+    aliases: ["WatchDogs", "WD"],
     entries: [
       {
         name: "Legion",
@@ -4747,9 +4796,11 @@ var external_maps_json = [
   },
   {
     series: "The Elder Scrolls",
+    aliases: ["TES"],
     entries: [
       {
         name: "IV: Oblivion",
+        aliases: ["4", "IV"],
         maps: [
           {
             url: "http://www.gamemapscout.com/oblivion/imperial-city.html",
@@ -4872,6 +4923,7 @@ var external_maps_json = [
       },
       {
         name: "V: Skyrim",
+        aliases: ["V", "5"],
         maps: [
           {
             url: "https://mapgenie.io/skyrim/maps/skyrim",
@@ -5030,6 +5082,7 @@ var external_maps_json = [
       },
       {
         name: "Online",
+        aliases: ["O"],
         maps: [
           {
             url: "http://www.gamemapscout.com/tes-online/tamriel.html",
@@ -5276,6 +5329,7 @@ var external_maps_json = [
   },
   {
     series: "Star Wars",
+    aliases: ["SW"],
     entries: [
       {
         name: "Jedi: Fallen Order",
@@ -5338,6 +5392,7 @@ var external_maps_json = [
       },
       {
         name: "The Old Republic",
+        aliases: ["TOR"],
         maps: [
           {
             url: "https://www.ign.com/maps/star-wars-the-old-republic/alderaan",
@@ -5516,6 +5571,7 @@ var external_maps_json = [
   },
   {
     series: "Far Cry",
+    aliases: ["FC"],
     entries: [
       {
         name: "3",
@@ -5818,6 +5874,7 @@ var external_maps_json = [
   },
   {
     series: "Borderlands",
+    aliases: ["B"],
     entries: [
       {
         name: "The Pre-Sequel",
@@ -7038,6 +7095,7 @@ var external_maps_json = [
   },
   {
     series: "Pokémon",
+    aliases: ["Pokemon", "Pocket Monsters"],
     entries: [
       {
         name: "GO",
@@ -7307,6 +7365,7 @@ var external_maps_json = [
   },
   {
     name: "League of Legends",
+    aliases: ["LOL"],
     maps: [
       {
         url: "https://map.leagueoflegends.com/",
@@ -7344,6 +7403,7 @@ var external_maps_json = [
   },
   {
     name: "World of Warcraft",
+    aliases: ["WOW"],
     maps: [
       {
         url: "https://www.gamermaps.net/map/world-of-warcraft/classic",
@@ -7580,6 +7640,7 @@ var external_maps_json = [
   },
   {
     series: "Battlefield",
+    aliases: ["BF"],
     entries: [
       {
         name: "5",
@@ -7803,7 +7864,8 @@ var external_maps_json = [
     ],
   },
   {
-    name: "Z1 Battle Royale (H1Z1)",
+    name: "Z1 Battle Royale",
+    aliases: ["H1Z1"],
     maps: [
       {
         url: "https://www.gamermaps.net/map/z1br/the-arena",
@@ -7876,6 +7938,7 @@ var external_maps_json = [
     entries: [
       {
         name: "II",
+        aliases: ["2"],
         maps: [
           {
             url: "https://github.com/Lasokki/paradoxmap",
@@ -8192,6 +8255,7 @@ var external_maps_json = [
   },
   {
     series: "Guild Wars",
+    aliases: ["GW"],
     entries: [
       {
         name: "2",
@@ -8220,6 +8284,7 @@ var external_maps_json = [
   },
   {
     series: "Just Cause",
+    aliases: ["JC"],
     entries: [
       {
         name: "3",
@@ -8308,9 +8373,11 @@ var external_maps_json = [
   },
   {
     series: "Metal Gear Solid",
+    aliases: ["MGS"],
     entries: [
       {
         name: "V: The Phantom Pain",
+        aliases: ["5"],
         maps: [
           {
             url: "https://www.ign.com/maps/metal-gear-solid-5-the-phantom-pain/afghanistan",
@@ -8336,6 +8403,7 @@ var external_maps_json = [
   },
   {
     series: "Monster Hunter",
+    aliases: ["MH"],
     entries: [
       {
         name: "3",
@@ -8355,9 +8423,11 @@ var external_maps_json = [
   },
   {
     series: "Super Mario",
+    aliases: ["SM"],
     entries: [
       {
         name: "New Super Mario Bros. U",
+        aliases: ["NSMBU"],
         maps: [
           {
             url: "https://www.ign.com/maps/new-super-mario-bros-u/world",
@@ -8798,6 +8868,7 @@ var external_maps_json = [
   },
   {
     series: "Tomb Raider",
+    aliases: ["TR"],
     entries: [
       {
         name: "(2013)",

@@ -60,9 +60,11 @@ var internal_maps_json = [
   },
   {
     series: "Grand Theft Auto",
+    aliases: ["GTA"],
     entries: [
       {
         name: "San Andreas",
+        aliases: ["SA"],
         maps: [
           {
             url: "https://interactive-game-maps.github.io/grand_theft_auto_san_andreas",
@@ -86,6 +88,7 @@ var internal_maps_json = [
       },
       {
         name: "IV",
+        aliases: ["4"],
         maps: [
           {
             url: "https://interactive-game-maps.github.io/grand_theft_auto_iv",
@@ -138,6 +141,7 @@ var internal_maps_json = [
   },
   {
     series: "Killing Floor",
+    aliases: ["KF"],
     entries: [
       {
         name: "Standalone",
