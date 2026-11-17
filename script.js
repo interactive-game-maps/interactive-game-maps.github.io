@@ -240,6 +240,15 @@ document.addEventListener('DOMContentLoaded', () => {
         render(rawData, e.target.value);
     });
 
+    // Ctrl+F / Cmd+F focuses the search bar
+    document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'f') {
+            e.preventDefault();
+            filterInput.focus();
+            filterInput.select();
+        }
+    });
+
     // ---- Filter Button & Menu Logic ----
     const filterToggle = document.getElementById('filter-toggle');
     const filterMenu = document.getElementById('filter-menu');
