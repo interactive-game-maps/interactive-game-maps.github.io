@@ -19,9 +19,17 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!seriesMap[seriesName]) {
             seriesMap[seriesName] = {
                 series: seriesName,
+                aliases: item.aliases || [],
                 entries: []
             };
             combinedData.push(seriesMap[seriesName]);
+        } else if (item.aliases) {
+            // Merge aliases from additional sources
+            item.aliases.forEach(a => {
+                if (!seriesMap[seriesName].aliases.includes(a)) {
+                    seriesMap[seriesName].aliases.push(a);
+                }
+            });
         }
 
         if (isSeries) {
@@ -29,6 +37,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 const existingEntry = seriesMap[seriesName].entries.find(e => e.name === entry.name);
                 if (existingEntry) {
                     existingEntry.maps.push(...entry.maps);
+                    // Merge entry aliases
+                    if (entry.aliases) {
+                        entry.aliases.forEach(a => {
+                            if (!existingEntry.aliases || !existingEntry.aliases.includes(a)) {
+                                if (!existingEntry.aliases) existingEntry.aliases = [];
+                                existingEntry.aliases.push(a);
+                            }
+                        });
+                    }
                 } else {
                     seriesMap[seriesName].entries.push(entry);
                 }
@@ -38,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (existingEntry) {
                 existingEntry.maps.push(...item.maps);
             } else {
-                seriesMap[seriesName].entries.push({ name: item.name, maps: item.maps });
+                seriesMap[seriesName].entries.push({ name: item.name, aliases: item.aliases || [], maps: item.maps });
             }
         }
     });
@@ -64,16 +81,26 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     rawData.sort((a, b) => a.series.localeCompare(b.series));
 
-    // Helper: check if all query terms match anywhere in the searchable text
-    function termsMatch(queryTerms, seriesName, entryName, locations, purposes) {
-        const searchable = [
-            seriesName.toLowerCase(),
-            entryName.toLowerCase(),
-            ...(locations || []).map(l => l.toLowerCase()),
-            ...(purposes || []).map(p => p.toLowerCase()),
-        ].join(' ');
+    function normalize(text) {
+        return text.toLowerCase().replace(/[^a-z0-9]/g, "");
+    }
 
-        return queryTerms.every(term => searchable.includes(term));
+    function termsMatch(queryTerms, seriesName, seriesAliases, entryName, entryAliases, locations, purposes) {
+        const seriesNames = [seriesName, ...(seriesAliases || [])];
+        const entryNames = [entryName, ...(entryAliases || [])];
+
+        const searchable = [
+            ...seriesNames,
+            ...entryNames,
+            ...(locations || []),
+            ...(purposes || []),
+            // Include joined series + entry forms, e.g. "GTA3"
+            ...seriesNames.flatMap(series =>
+                entryNames.map(entry => `${series}${entry}`)
+            ),
+        ].map(normalize).join(" ");
+
+        return queryTerms.every(term => searchable.includes(normalize(term)));
     }
 
     // Active filter state
@@ -111,10 +138,10 @@ document.addEventListener('DOMContentLoaded', () => {
             // Check if this is a series-based object or a single-entry object
             const isSeries = !!item.series;
             const seriesName = isSeries ? item.series : (item.name || '');
-            const entries = isSeries ? item.entries : [{ name: item.name, maps: item.maps }];
+            const entries = isSeries ? item.entries : [{ name: item.name, aliases: item.aliases || [], maps: item.maps }];
 
             // Check if the series itself matches the filter
-            const seriesMatches = termsMatch(queryTerms, seriesName, '', [], []);
+            const seriesMatches = termsMatch(queryTerms, seriesName, item.aliases, '', [], [], []);
 
             // Filter entries and maps by both search query AND active filters
             const filteredEntries = [];
@@ -123,7 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     // First check quality/type filters
                     if (!passesFilters(map)) return false;
                     // Then check search query
-                    return termsMatch(queryTerms, seriesName, entry.name, map.locations, map.purposes);
+                    return termsMatch(queryTerms, seriesName, item.aliases, entry.name, entry.aliases, map.locations, map.purposes);
                 });
 
                 if (filteredMaps.length > 0) {
