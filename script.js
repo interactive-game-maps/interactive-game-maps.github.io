@@ -64,6 +64,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     rawData.sort((a, b) => a.series.localeCompare(b.series));
 
+    // Helper: check if all query terms match anywhere in the searchable text
+    function termsMatch(queryTerms, seriesName, entryName, locations, purposes) {
+        const searchable = [
+            seriesName.toLowerCase(),
+            entryName.toLowerCase(),
+            ...(locations || []).map(l => l.toLowerCase()),
+            ...(purposes || []).map(p => p.toLowerCase()),
+        ].join(' ');
+
+        return queryTerms.every(term => searchable.includes(term));
+    }
+
     function render(data, filterText = '') {
         contentEl.innerHTML = '';
         const query = filterText.toLowerCase().trim();
@@ -72,6 +84,9 @@ document.addEventListener('DOMContentLoaded', () => {
             contentEl.innerHTML = '<div class="no-results">No data available.</div>';
             return;
         }
+
+        // Split query into individual terms for multi-word search
+        const queryTerms = query.split(/\s+/).filter(t => t.length > 0);
 
         let hasResults = false;
 
@@ -82,17 +97,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const entries = isSeries ? item.entries : [{ name: item.name, maps: item.maps }];
 
             // Check if the series itself matches the filter
-            const seriesMatches = seriesName.toLowerCase().includes(query);
+            const seriesMatches = termsMatch(queryTerms, seriesName, '', [], []);
 
             // Filter entries and maps
             const filteredEntries = entries.filter(entry => {
-                const entryMatches = entry.name.toLowerCase().includes(query);
                 const mapMatches = entry.maps.some(map => {
-                    const locs = (map.locations || []).join(' ').toLowerCase();
-                    const purps = (map.purposes || []).join(' ').toLowerCase();
-                    return locs.includes(query) || purps.includes(query);
+                    return termsMatch(queryTerms, seriesName, entry.name, map.locations, map.purposes);
                 });
-                return entryMatches || mapMatches;
+                return mapMatches;
             });
 
             // If we are filtering, show the section if the series matches or there are matching entries
@@ -129,14 +141,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     entry.maps.forEach(map => {
                         // Only filter maps when neither the series nor the entry matches the query
-                        const locs = (map.locations || []).join(' ').toLowerCase();
-                        const purps = (map.purposes || []).join(' ').toLowerCase();
+                        const locs = (map.locations || []).map(l => l.toLowerCase());
+                        const purps = (map.purposes || []).map(p => p.toLowerCase());
 
                         if (query !== '' &&
                             !seriesMatches &&
-                            !entry.name.toLowerCase().includes(query) &&
-                            !locs.includes(query) &&
-                            !purps.includes(query)) {
+                            !termsMatch(queryTerms, seriesName, entry.name, map.locations, map.purposes)) {
                             return;
                         }
 
