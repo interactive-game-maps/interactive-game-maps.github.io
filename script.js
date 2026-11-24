@@ -7,6 +7,28 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typeof external_maps_json !== 'undefined') rawData = rawData.concat(external_maps_json);
     if (typeof internal_maps_json !== 'undefined') rawData = rawData.concat(internal_maps_json);
 
+    // Flatten providers[].maps into a single maps array per entry.
+    // Resolves source, source_url, type, and quality from provider with per-map overrides.
+    function flattenProviderMaps(entry) {
+        if (entry.maps && !entry.providers) {
+            // Already flat (e.g. from a previous merge)
+            return entry.maps;
+        }
+        const allMaps = [];
+        (entry.providers || []).forEach(provider => {
+            (provider.maps || []).forEach(map => {
+                allMaps.push({
+                    ...map,
+                    source: map.source || provider.source || '',
+                    source_url: map.source_url !== undefined ? map.source_url : provider.source_url,
+                    type: map.type !== undefined ? map.type : provider.type,
+                    quality: map.quality !== undefined ? map.quality : provider.quality
+                });
+            });
+        });
+        return allMaps;
+    }
+
     const combinedData = [];
     const seriesMap = {};
 
@@ -35,8 +57,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (isSeries) {
             item.entries.forEach(entry => {
                 const existingEntry = seriesMap[seriesName].entries.find(e => e.name === entry.name);
+                const newMaps = flattenProviderMaps(entry);
                 if (existingEntry) {
-                    existingEntry.maps.push(...entry.maps);
+                    existingEntry.maps.push(...newMaps);
                     // Merge entry aliases
                     if (entry.aliases) {
                         entry.aliases.forEach(a => {
@@ -47,15 +70,24 @@ document.addEventListener('DOMContentLoaded', () => {
                         });
                     }
                 } else {
-                    seriesMap[seriesName].entries.push(entry);
+                    seriesMap[seriesName].entries.push({
+                        name: entry.name,
+                        aliases: entry.aliases || [],
+                        maps: newMaps
+                    });
                 }
             });
         } else {
+            const newMaps = flattenProviderMaps(item);
             const existingEntry = seriesMap[seriesName].entries.find(e => e.name === item.name);
             if (existingEntry) {
-                existingEntry.maps.push(...item.maps);
+                existingEntry.maps.push(...newMaps);
             } else {
-                seriesMap[seriesName].entries.push({ name: item.name, aliases: item.aliases || [], maps: item.maps });
+                seriesMap[seriesName].entries.push({
+                    name: item.name,
+                    aliases: item.aliases || [],
+                    maps: newMaps
+                });
             }
         }
     });
