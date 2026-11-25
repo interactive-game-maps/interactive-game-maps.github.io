@@ -1691,6 +1691,7 @@ var external_maps_json = [
           {
             source: "ffxiv-interactive-eureka-maps.com",
             source_url: "https://github.com/Kassanu/eureka-interactive-maps",
+            url: "https://www.ffxiv-interactive-eureka-maps.com",
             type: "open",
             quality: "high",
             maps: [
