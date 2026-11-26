@@ -228,10 +228,10 @@ document.addEventListener('DOMContentLoaded', () => {
                         card.className = 'map-card';
 
                         let leftTagsHtml = '';
-                        map.locations?.forEach(loc => {
+                        map.locations?.slice().sort((a, b) => a.localeCompare(b)).forEach(loc => {
                             leftTagsHtml += `<span class="tag tag-location">${loc}</span>`;
                         });
-                        map.purposes?.forEach(purp => {
+                        map.purposes?.slice().sort((a, b) => a.localeCompare(b)).forEach(purp => {
                             leftTagsHtml += `<span class="tag tag-purpose">${purp}</span>`;
                         });
 
