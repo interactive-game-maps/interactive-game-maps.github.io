@@ -152,27 +152,15 @@ document.addEventListener('DOMContentLoaded', () => {
         return true;
     }
 
-    // Collapse/expand state. Explicit user state (set via clicking) overrides
-    // the defaults: single-game series are expanded, everything else is
-    // collapsed, and search auto-expands all matched series and entries.
-    const seriesState = new Map(); // seriesName -> 'expanded' | 'collapsed'
+    // Collapse/expand state for game entries. Explicit user state (set via
+    // clicking) overrides the default: entries are collapsed, and search
+    // auto-expands all matched entries.
     const entryState = new Map(); // 'seriesName|entryName' -> 'expanded' | 'collapsed'
-
-    function isSeriesExpanded(seriesName, entryCount, query) {
-        const state = seriesState.get(seriesName);
-        if (state !== undefined) return state === 'expanded';
-        return entryCount === 1 || query !== '';
-    }
 
     function isEntryExpanded(entryKey, query) {
         const state = entryState.get(entryKey);
         if (state !== undefined) return state === 'expanded';
         return query !== '';
-    }
-
-    function toggleSeries(seriesName, entryCount, query) {
-        seriesState.set(seriesName, isSeriesExpanded(seriesName, entryCount, query) ? 'collapsed' : 'expanded');
-        render(rawData, filterInput.value);
     }
 
     function toggleEntry(entryKey, query) {
@@ -234,23 +222,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 const section = document.createElement('section');
                 section.className = 'series-section';
 
-                const seriesExpanded = isSeriesExpanded(seriesName, entriesToShow.length, query);
                 const title = document.createElement('h2');
-                title.className = 'series-title' + (seriesExpanded ? '' : ' collapsed');
-                title.setAttribute('aria-expanded', String(seriesExpanded));
-                const seriesNameEl = document.createElement('span');
-                seriesNameEl.className = 'series-name';
-                seriesNameEl.textContent = seriesName;
-                title.appendChild(seriesNameEl);
-                const seriesCount = document.createElement('span');
-                seriesCount.className = 'section-count';
-                seriesCount.textContent = entriesToShow.length + (entriesToShow.length === 1 ? ' game' : ' games');
-                title.appendChild(seriesCount);
-                title.addEventListener('click', () => toggleSeries(seriesName, entriesToShow.length, query));
+                title.className = 'series-title';
+                title.textContent = seriesName;
                 section.appendChild(title);
-
-                const seriesBody = document.createElement('div');
-                seriesBody.className = 'series-body' + (seriesExpanded ? ' expanded' : '');
 
                 entriesToShow.forEach(entry => {
                     const entryEl = document.createElement('div');
@@ -308,10 +283,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     entryBody.appendChild(mapsGrid);
                     entryEl.appendChild(entryBody);
-                    seriesBody.appendChild(entryEl);
+                    section.appendChild(entryEl);
                 });
 
-                section.appendChild(seriesBody);
                 contentEl.appendChild(section);
             }
         });

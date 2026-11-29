@@ -112,33 +112,10 @@ header h1 {
     margin-bottom: 1.5rem;
     color: var(--accent-color);
 
-    display: flex;
-    align-items: center;
+    display: block;
     position: sticky;
     top: 3.5rem;
     z-index: 9;
-    cursor: pointer;
-    user-select: none;
-}
-
-.series-title::after {
-    content: "▸"; /* chevron, rotates when expanded */
-    margin-left: auto;
-    font-size: 1.1rem;
-    color: var(--text-muted);
-    transition: transform 0.2s ease;
-}
-
-.series-title[aria-expanded="true"]::after {
-    transform: rotate(90deg);
-}
-
-.series-body {
-    display: none;
-}
-
-.series-body.expanded {
-    display: block;
 }
 
 .entry-section {
@@ -197,7 +174,6 @@ header h1 {
     margin-left: 0.75rem;
 }
 
-.series-title.collapsed .section-count,
 .entry-title.collapsed .section-count {
     display: inline;
 }
