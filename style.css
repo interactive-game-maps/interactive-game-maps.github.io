@@ -202,6 +202,14 @@ header h1 {
     box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.2);
 }
 
+/* The hover transform creates a stacking context on the card, which would trap
+   the dropdown (z-index: 50) below the sticky series/entry titles. While the
+   dropdown is open, lift the card above them. */
+.map-card:has(.map-dropdown.open) {
+    position: relative;
+    z-index: 11;
+}
+
 .map-actions {
     display: flex;
     gap: 0.5rem;
