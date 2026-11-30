@@ -202,9 +202,16 @@ header h1 {
     box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.2);
 }
 
+.map-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: auto;
+    position: relative;
+}
+
 .map-card .url-link {
     display: inline-block;
-    margin-top: auto;
+    flex: 1;
     padding: 0.6rem 1rem;
     background-color: var(--accent-color);
     color: white;
@@ -225,6 +232,71 @@ header h1 {
 
 .map-card .url-link-green:hover {
     background-color: var(--color-good-hover);
+}
+
+.map-dropdown-toggle {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 0.75rem;
+    border: none;
+    border-left: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    background-color: var(--accent-color);
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.map-dropdown-toggle:hover {
+    background-color: var(--accent-hover);
+}
+
+.map-dropdown-toggle[aria-expanded="true"] {
+    background-color: var(--accent-hover);
+}
+
+.map-dropdown-toggle svg {
+    transition: transform 0.2s ease;
+}
+
+.map-dropdown-toggle[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+
+.map-dropdown {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    right: 0;
+    display: none;
+    min-width: 220px;
+    max-width: 340px;
+    padding: 0.25rem;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    z-index: 50;
+    animation: filterMenuIn 0.2s ease;
+}
+
+.map-dropdown.open {
+    display: block;
+}
+
+.dropdown-item {
+    display: block;
+    padding: 0.45rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    color: var(--text-color);
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.dropdown-item:hover {
+    background-color: var(--bg-color);
 }
 
 .map-info {
