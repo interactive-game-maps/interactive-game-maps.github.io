@@ -209,6 +209,10 @@ header h1 {
     position: relative;
 }
 
+.map-actions.has-dropdown {
+    gap: 0;
+}
+
 .map-card .url-link {
     display: inline-block;
     flex: 1;
@@ -234,6 +238,10 @@ header h1 {
     background-color: var(--color-good-hover);
 }
 
+.map-actions.has-dropdown .url-link {
+    border-radius: 8px 0 0 8px;
+}
+
 .map-dropdown-toggle {
     flex-shrink: 0;
     display: flex;
@@ -242,7 +250,7 @@ header h1 {
     padding: 0.6rem 0.75rem;
     border: none;
     border-left: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: 8px;
+    border-radius: 0 8px 8px 0;
     background-color: var(--accent-color);
     color: white;
     cursor: pointer;

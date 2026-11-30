@@ -361,7 +361,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                     ${leftTagsHtml}
                                     <div class="map-source">${sourceHtml}</div>
                                 </div>
-                                <div class="map-actions">
+                                <div class="map-actions has-dropdown">
                                     <a href="${group.landing_url}" target="_blank" class="${urlLinkClass}">View Map</a>
                                     <button type="button" class="map-dropdown-toggle" aria-haspopup="true" aria-expanded="false" aria-label="Show individual maps">
                                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
