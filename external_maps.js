@@ -7951,4 +7951,27 @@ var external_maps_json = [
       },
     ],
   },
+  {
+    series: "Payback",
+    entries: [
+      {
+        name: "3",
+        aliases: ["III"],
+        providers: [
+          {
+            source: "payback3map.com",
+            type: "closed",
+            quality: "high",
+            maps: [
+              {
+                url: "https://payback3map.com/",
+                locations: ["Freedom City", "Cedar Rest", "Birch Crossing"],
+                purposes: ["Gang bases", "Named locations", "Checklist tracker"],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
 ];
