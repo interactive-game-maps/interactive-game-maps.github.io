@@ -504,6 +504,20 @@ var external_maps_json = [
         aliases: ["6"],
         providers: [
           {
+            source: "gtadb.org",
+            source_url: "https://github.com/rolux/gtadb.org",
+            url: "https://map.gtadb.org/index",
+            type: "open",
+            quality: "high",
+            maps: [
+              {
+                url: "https://map.gtadb.org/#VI",
+                locations: ["Leonida"],
+                purposes: ["Real Life Landmarks"],
+              },
+            ],
+          },
+          {
             source: "gta6map.page",
             type: "closed",
             quality: "high",
