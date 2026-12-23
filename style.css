@@ -133,6 +133,20 @@ header h1 {
     position: sticky;
     top: 5.5rem;
     z-index: 8;
+    cursor: pointer;
+    user-select: none;
+}
+
+.entry-title::before {
+    content: "▸"; /* chevron, rotates when expanded */
+    margin-right: 0.75rem;
+    font-size: 1rem;
+    color: var(--text-muted);
+    transition: transform 0.2s ease;
+}
+
+.entry-title[aria-expanded="true"]::before {
+    transform: rotate(90deg);
 }
 
 .entry-title::after {
@@ -141,6 +155,27 @@ header h1 {
     height: 1px;
     background: var(--border-color);
     margin-left: 1rem;
+}
+
+.entry-body {
+    display: none;
+}
+
+.entry-body.expanded {
+    display: block;
+}
+
+/* Item counts, only visible while the section is collapsed */
+.section-count {
+    display: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-left: 0.75rem;
+}
+
+.entry-title.collapsed .section-count {
+    display: inline;
 }
 
 /* Maps Grid */
@@ -167,9 +202,28 @@ header h1 {
     box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.2);
 }
 
+/* The hover transform creates a stacking context on the card, which would trap
+   the dropdown (z-index: 50) below the sticky series/entry titles. While the
+   dropdown is open, lift the card above them. */
+.map-card:has(.map-dropdown.open) {
+    position: relative;
+    z-index: 11;
+}
+
+.map-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: auto;
+    position: relative;
+}
+
+.map-actions.has-dropdown {
+    gap: 0;
+}
+
 .map-card .url-link {
     display: inline-block;
-    margin-top: auto;
+    flex: 1;
     padding: 0.6rem 1rem;
     background-color: var(--accent-color);
     color: white;
@@ -190,6 +244,96 @@ header h1 {
 
 .map-card .url-link-green:hover {
     background-color: var(--color-good-hover);
+}
+
+.map-actions.has-dropdown .url-link {
+    border-radius: 8px 0 0 8px;
+}
+
+.map-dropdown-toggle {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 0.75rem;
+    border: none;
+    border-left: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 0 8px 8px 0;
+    background-color: var(--accent-color);
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.map-dropdown-toggle:hover {
+    background-color: var(--accent-hover);
+}
+
+.map-dropdown-toggle[aria-expanded="true"] {
+    background-color: var(--accent-hover);
+}
+
+.map-dropdown-toggle svg {
+    transition: transform 0.2s ease;
+}
+
+.map-dropdown-toggle[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+
+.map-dropdown {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    right: 0;
+    display: none;
+    min-width: 220px;
+    max-width: 340px;
+    padding: 0.25rem;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    z-index: 50;
+    animation: filterMenuIn 0.2s ease;
+}
+
+.map-dropdown.open {
+    display: block;
+}
+
+.dropdown-item {
+    display: block;
+    padding: 0.45rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    color: var(--text-color);
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.dropdown-item:hover {
+    background-color: var(--bg-color);
+}
+
+.dropdown-item-label {
+    display: block;
+}
+
+.dropdown-item-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.3rem;
+}
+
+.dropdown-item .badge {
+    float: none;
+    margin-left: 0;
+}
+
+.dropdown-item .tag {
+    margin: 0;
 }
 
 .map-info {
