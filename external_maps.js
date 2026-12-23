@@ -7934,4 +7934,21 @@ var external_maps_json = [
       },
     ],
   },
+  {
+    name: "PEAK",
+    providers: [
+      {
+        source: "peakmaptoday.org",
+        type: "closed",
+        quality: "high",
+        maps: [
+          {
+            url: "https://peakmaptoday.org/map/",
+            locations: ["Shore", "Tropics", "Alpine", "Mesa", "Caldera", "The Kiln"],
+            purposes: ["Luggage", "Amulets", "Belltowers", "Capybaras", "Tombs"],
+          },
+        ],
+      },
+    ],
+  },
 ];
