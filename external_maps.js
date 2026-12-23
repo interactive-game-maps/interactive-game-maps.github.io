@@ -499,6 +499,24 @@ var external_maps_json = [
           },
         ],
       },
+      {
+        name: "VI",
+        aliases: ["6"],
+        providers: [
+          {
+            source: "gta6map.page",
+            type: "closed",
+            quality: "high",
+            maps: [
+              {
+                url: "https://gta6map.page/",
+                locations: ["Leonida"],
+                purposes: ["Locations", "Collectibles", "Secrets", "Routes", "Personal Map Pins"],
+              },
+            ],
+          },
+        ],
+      },
     ],
   },
   {
