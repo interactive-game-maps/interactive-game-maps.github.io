@@ -346,6 +346,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             .join('');
 
                         const urlLinkClass = `url-link${group.type === 'open' ? ' url-link-green' : ''}`;
+                        const dropdownToggleClass = `map-dropdown-toggle${group.type === 'open' ? ' map-dropdown-toggle-green' : ''}`;
 
                         if (group.landing_url) {
                             const dropdownItems = group.maps.map(map => {
@@ -374,7 +375,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 </div>
                                 <div class="map-actions has-dropdown">
                                     <a href="${group.landing_url}" target="_blank" class="${urlLinkClass}">View Map</a>
-                                    <button type="button" class="map-dropdown-toggle" aria-haspopup="true" aria-expanded="false" aria-label="Show individual maps">
+                                    <button type="button" class="${dropdownToggleClass}" aria-haspopup="true" aria-expanded="false" aria-label="Show individual maps">
                                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                             <polyline points="6 9 12 15 18 9"></polyline>
                                         </svg>

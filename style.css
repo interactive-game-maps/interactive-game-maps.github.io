@@ -273,6 +273,16 @@ header h1 {
     background-color: var(--accent-hover);
 }
 
+/* Keep the dropdown toggle in sync with the green open-source link */
+.map-card .map-dropdown-toggle-green {
+    background-color: var(--color-good);
+}
+
+.map-card .map-dropdown-toggle-green:hover,
+.map-card .map-dropdown-toggle-green[aria-expanded="true"] {
+    background-color: var(--color-good-hover);
+}
+
 .map-dropdown-toggle svg {
     transition: transform 0.2s ease;
 }
