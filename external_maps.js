@@ -7917,4 +7917,21 @@ var external_maps_json = [
       },
     ],
   },
+  {
+    name: "The Blood of Dawnwalker",
+    providers: [
+      {
+        source: "dawnwalker.org",
+        type: "closed",
+        quality: "high",
+        maps: [
+          {
+            url: "https://dawnwalker.org/maps/vale-sangora",
+            locations: ["Vale Sangora"],
+            purposes: ["Regions", "Settlements", "Shrines", "Vendors", "Quests", "Skill Manuals", "Equipment", "Keys", "Loot"],
+          },
+        ],
+      },
+    ],
+  },
 ];
