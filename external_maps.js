@@ -188,6 +188,20 @@ var external_maps_json = [
         aliases: ["4"],
         providers: [
           {
+            source: "gtadb.org",
+            source_url: "https://github.com/rolux/gtadb.org",
+            url: "https://map.gtadb.org/index",
+            type: "open",
+            quality: "high",
+            maps: [
+              {
+                url: "https://map.gtadb.org/#IV",
+                locations: ["Liberty City"],
+                purposes: ["Real Life Landmarks"],
+              },
+            ],
+          },
+          {
             source: "gta4.net",
             type: "commercial",
             quality: "high",
