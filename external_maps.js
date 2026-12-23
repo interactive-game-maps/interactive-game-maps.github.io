@@ -283,6 +283,20 @@ var external_maps_json = [
         aliases: ["5"],
         providers: [
           {
+            source: "gtadb.org",
+            source_url: "https://github.com/rolux/gtadb.org",
+            url: "https://map.gtadb.org/index",
+            type: "open",
+            quality: "high",
+            maps: [
+              {
+                url: "https://map.gtadb.org/#V",
+                locations: ["San Andreas"],
+                purposes: ["Real Life Landmarks"],
+              },
+            ],
+          },
+          {
             source: "gta5-map.github.io",
             source_url: "https://github.com/gta5-map/gta5-map.github.io",
             type: "open",
