@@ -7974,4 +7974,21 @@ var external_maps_json = [
       },
     ],
   },
+  {
+    name: "Valheim",
+    providers: [
+      {
+        source: "valheimwiki.net",
+        type: "closed",
+        quality: "high",
+        maps: [
+          {
+            url: "https://valheimwiki.net/en/seed-map",
+            locations: ["Main"],
+            purposes: ["Biomes", "Boss altars", "Traders", "Dungeons", "Resources", "Seed comparison"],
+          },
+        ],
+      },
+    ],
+  },
 ];
