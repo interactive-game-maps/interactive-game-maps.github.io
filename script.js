@@ -371,8 +371,8 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <div class="map-info">
                                     ${badges}
                                     ${leftTagsHtml}
-                                    <div class="map-source">${sourceHtml}</div>
                                 </div>
+                                <div class="map-source">${sourceHtml}</div>
                                 <div class="map-actions has-dropdown">
                                     <a href="${group.landing_url}" target="_blank" class="${urlLinkClass}">View Map</a>
                                     <button type="button" class="${dropdownToggleClass}" aria-haspopup="true" aria-expanded="false" aria-label="Show individual maps">
@@ -402,8 +402,8 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <div class="map-info">
                                     ${badges}
                                     ${leftTagsHtml}
-                                    <div class="map-source">${sourceHtml}</div>
                                 </div>
+                                <div class="map-source">${sourceHtml}</div>
                                 <div class="map-actions">
                                     <a href="${group.maps[0].url}" target="_blank" class="${urlLinkClass}">View Map</a>
                                 </div>

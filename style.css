@@ -213,7 +213,6 @@ header h1 {
 .map-actions {
     display: flex;
     gap: 0.5rem;
-    margin-top: auto;
     position: relative;
 }
 
@@ -369,7 +368,7 @@ header h1 {
 .map-source {
     font-size: 0.8rem;
     color: var(--text-muted);
-    margin-top: 0.5rem;
+    margin: auto 0 0.75rem;
 }
 
 .source-link {
