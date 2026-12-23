@@ -352,7 +352,18 @@ document.addEventListener('DOMContentLoaded', () => {
                                 const label = map.locations && map.locations.length
                                     ? map.locations.join(', ')
                                     : 'Main';
-                                return `<a href="${map.url}" target="_blank" class="dropdown-item">${label} ↗</a>`;
+                                const metaBadges = [
+                                    map.quality ? `<span class="badge quality-${map.quality}">${map.quality}</span>` : '',
+                                    map.type ? `<span class="badge type-${map.type}">${map.type}</span>` : '',
+                                ].join('');
+                                const metaTags = (map.purposes || []).slice().sort((a, b) => a.localeCompare(b))
+                                    .map(purp => `<span class="tag tag-purpose">${purp}</span>`).join('');
+                                const meta = metaBadges + metaTags;
+                                return `
+                                    <a href="${map.url}" target="_blank" class="dropdown-item">
+                                        <span class="dropdown-item-label">${label} ↗</span>
+                                        ${meta ? `<span class="dropdown-item-meta">${meta}</span>` : ''}
+                                    </a>`;
                             }).join('');
 
                             card.innerHTML = `

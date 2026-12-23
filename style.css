@@ -315,6 +315,27 @@ header h1 {
     background-color: var(--bg-color);
 }
 
+.dropdown-item-label {
+    display: block;
+}
+
+.dropdown-item-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.3rem;
+}
+
+.dropdown-item .badge {
+    float: none;
+    margin-left: 0;
+}
+
+.dropdown-item .tag {
+    margin: 0;
+}
+
 .map-info {
     font-size: 0.9rem;
     margin-bottom: 1rem;
